@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Neha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0; padding:0; font-family:Arial,sans-serif;
+  text-align:center; overflow-x:hidden;
+  background: linear-gradient(45deg,#ff6a88,#ff99ac);
+  color:white;
+}
+h1{ margin-top:20px; font-size:28px; }
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  background:white;
+  color:#ff4d6d;
+  margin:15px;
+  cursor:pointer;
+}
+img{
+  max-width:90%;
+  border-radius:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.5);
+  margin-top:10px;
+}
+.caption{
+  font-size:16px;
+  color:#fff0f5;
+  margin-top:8px;
+}
+.final-message{
+  font-size:22px;
+  margin-top:30px;
+  padding:0 20px;
+  line-height:1.5;
+}
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:50px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{ transform:translateY(100vh); opacity:0; }
+}
+.floating{
+  position:fixed;
+  bottom:-20px;
+  font-size:30px;
+  opacity:0.5;
+  animation:floatUp 10s linear infinite;
+}
+@keyframes floatUp{
+  from{ transform:translateY(0); }
+  to{ transform:translateY(-110vh); }
+}
+</style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<div id="landing" style="height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+  <h1>Happy Birthday Neha 🎂❤️</h1>
+  <img src="https://i.imgur.com/mt1gfFl.jpeg">
+  <button onclick="startExperience()">Click Here & Play Song ❤️</button>
+  <audio id="bgSong">
+    <source src="https://files.catbox.moe/60rn86.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- Slideshow -->
+<div id="slideshow" style="display:none;">
+  <h1>Happy Birthday Neha 🎂❤️</h1>
+  <img id="photo">
+  <div id="caption" class="caption"></div>
+  <button onclick="startHearts()">Heart Rain 💖</button>
+  <button onclick="nextPhoto()">Next ❤️</button>
+</div>
+
+<!-- Final Page -->
+<div id="final" style="display:none;">
+  <h1>My Love ❤️</h1>
+  <p class="final-message">
+    Neha… 💖<br>
+    Tum meri life ka sabse khoobsurat hissa ho.<br>
+    Har pal tumhare saath priceless hai.<br>
+    Will you stay with me forever? ❤️
+  </p>
+  <button onclick="alert('Yay! You said YES ❤️')">Yes 💌</button>
+  <button onclick="alert('Oh no! 💔')">No 😢</button>
+</div>
+
+<script>
+let photos=[
+"https://i.imgur.com/mt1gfFl.jpeg",
+"https://i.imgur.com/54OJSKU.jpeg",
+"https://i.imgur.com/ORMc6RI.jpeg",
+"https://i.imgur.com/yWtNPBF.jpeg",
+"https://i.imgur.com/sa4nEQY.jpeg",
+"https://i.imgur.com/RTcvJzm.jpeg",
+"https://i.imgur.com/o4TNhbL.jpeg",
+"https://i.imgur.com/nWEqGHI.jpeg",
+"https://i.imgur.com/Uv53RtW.jpeg",
+"https://i.imgur.com/YDKAGYe.jpeg",
+"https://i.imgur.com/Ti10QKk.jpeg",
+"https://i.imgur.com/SAgQyVt.jpeg",
+"https://i.imgur.com/pr2K1ci.jpeg",
+"https://i.imgur.com/OmtMhaP.jpeg",
+"https://i.imgur.com/c29YUu9.jpeg"
+];
+
+let captions=[
+"Tumhari smile meri duniya roshan karti hai ✨",
+"Har pal tumhare saath jeena chahta hoon ❤️",
+"Tum meri zindagi ka sabse khoobsurat hissa ho 💖",
+"Tum meri inspiration ho ✨",
+"Tum meri heart ki queen ho 👑❤️",
+"Tumhare bina sab adhoora lagta hai 💕",
+"Har moment tumhare saath priceless hai 💖",
+"Tum meri happiness ho ❤️",
+"Tum meri duniya ho 🌍",
+"Tumhari hasi sabse pyari hai 😍",
+"Main hamesha tumhare saath rahunga ❤️",
+"Tum meri life ka best decision ho 💌",
+"Tum meri sabse badi blessing ho ✨",
+"Tum meri jaan ho ❤️",
+"Happy Birthday meri jaan 💖"
+];
+
+let index=0;
+
+function startExperience(){
+  let song = document.getElementById("bgSong");
+  song.currentTime = 60; // start at 1:00 minute
+  song.play();
+
+  // Stop song after 50 seconds
+  setTimeout(()=>{
+      song.pause();
+  }, 50000);
+
+  document.getElementById("landing").style.display="none";
+  document.getElementById("slideshow").style.display="block";
+  showPhoto();
+}
+
+function showPhoto(){
+  document.getElementById("photo").src=photos[index];
+  document.getElementById("caption").innerHTML=captions[index];
+}
+
+function nextPhoto(){
+  index++;
+  if(index>=photos.length){
+    document.getElementById("slideshow").style.display="none";
+    document.getElementById("final").style.display="block";
+  }else{
+    showPhoto();
+    startHearts();
+  }
+}
+
+function startHearts(){
+  for(let i=0;i<50;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+  }
+}
+
+setInterval(()=>{
+  let float=document.createElement("div");
+  float.innerHTML="💖";
+  float.className="floating";
+  float.style.left=Math.random()*100+"vw";
+  document.body.appendChild(float);
+  setTimeout(()=>{float.remove();},10000);
+},1000);
+</script>
+
+</body>
+</html>k
